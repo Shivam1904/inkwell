@@ -2,14 +2,19 @@
 # Builds Inkwell and puts it in /Applications. Run it again to update.
 # INSTALL_DIR=<folder> installs somewhere else.
 set -euo pipefail
-cd "$(dirname "$0")/.."
-
-app="${INSTALL_DIR:-/Applications}/Inkwell.app"
 
 stop() {
   echo "Inkwell was not installed: $1" >&2
   exit 1
 }
+
+# Made absolute before changing folders, so a relative INSTALL_DIR means what the caller expects.
+folder="${INSTALL_DIR:-/Applications}"
+folder="$(cd "$folder" 2>/dev/null && pwd -P)" || stop "the folder ${INSTALL_DIR:-/Applications} does not exist."
+[ -w "$folder" ] || stop "you are not allowed to add apps to $folder. Set INSTALL_DIR to a folder of your own."
+app="$folder/Inkwell.app"
+
+cd "$(dirname "$0")/.."
 
 # True when version $1 is at least version $2, for versions like 22.12.
 at_least() {
@@ -32,7 +37,9 @@ node_version="$(node -p process.versions.node)"
 at_least "$node_version" 22.12 ||
   stop "it needs Node.js 22.12 or later, and this Mac has $node_version. Update it from https://nodejs.org."
 
-if pgrep -f "^$app/Contents/MacOS/Inkwell" >/dev/null; then
+# pgrep reads a pattern, so characters with a special meaning in the path are escaped.
+pattern="$(printf '%s' "$app" | sed 's/[][\.*^$+?(){}|]/\\&/g')"
+if pgrep -f "^$pattern/Contents/MacOS/Inkwell" >/dev/null; then
   stop "Inkwell is open. Quit it with Command-Q, then try again."
 fi
 

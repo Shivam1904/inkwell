@@ -3,7 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-[ -d web/node_modules ] || (cd web && npm ci)
+# Installs the web packages the first time, and again when the list of them has changed.
+[ web/node_modules/.package-lock.json -nt web/package-lock.json ] || (cd web && npm ci)
 (cd web && npm run typecheck && npm run build) &
 web=$!
 swift build -c release --product Inkwell

@@ -1,0 +1,8 @@
+/* The find and replace panel comes from CodeMirror. */
+.editor .cm-panels { background: var(--surface-panel); color: var(--text); border-bottom: 1px solid var(--border); font-family: var(--font-ui); }
+.editor .cm-search, .editor .cm-gotoLine, .editor .cm-dialog { padding: var(--space-2) 32px var(--space-2) var(--space-3); font-size: var(--size-ui); }
+.editor .cm-search label { font-size: var(--size-ui); color: var(--text-muted); text-transform: capitalize; }
+.editor .cm-textfield { width: 240px; padding: 4px var(--space-2); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-editor); font-size: var(--size-ui); }
+.editor .cm-button { padding: 4px 10px; border: 0; border-radius: var(--radius); background: var(--surface-raised); font-size: var(--size-ui); text-transform: capitalize; }
+.editor .cm-button:hover { background: var(--selection); }
+.editor .cm-panel [name='close'] { top: 6px; right: 10px; font-size: 18px; color: var(--text-muted); }

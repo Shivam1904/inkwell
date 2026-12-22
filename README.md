@@ -4,6 +4,9 @@ A small Mac text editor with Sublime Text's shortcuts. It saves by itself, keeps
 shows your documents, frequent folders and copied text in the left panel. Everything stays on your Mac, and there is
 no account.
 
+**How to use:** [install it](#install), open Inkwell and press ⌘N to start writing. It saves as you type. Press ⌘D to
+select the next match of a word, ⌘P to open a file, and ⌘⇧P to find any command.
+
 ![Inkwell with a note open and every "report" selected at once](docs/screenshot.png)
 
 [Install](#install) · [First steps](#first-steps) · [The left panel](#the-left-panel) · [Search](#search) ·

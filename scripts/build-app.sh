@@ -16,7 +16,7 @@ mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp .build/release/Inkwell "$app/Contents/MacOS/Inkwell"
 cp -R web/dist "$app/Contents/Resources/web"
 cp scripts/Info.plist "$app/Contents/Info.plist"
-if [ ! -f build/Inkwell.icns ]; then
+if ! [ build/Inkwell.icns -nt scripts/make-icon.swift ]; then
   swift scripts/make-icon.swift build/Inkwell.iconset
   iconutil -c icns build/Inkwell.iconset -o build/Inkwell.icns
 fi
